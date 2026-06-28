@@ -1,0 +1,39 @@
+DAYS = 6
+PERIODS = 8
+# SLOTS = DAYS * PERIODS
+MAX_CONSECUTIVE_PERIODS = 3
+MAX_SUBJ_PERIODS_PER_DAY = 2
+
+[CLASS_TEACHERS]
+6A  = "EN2"
+6B  = "ST3"
+6C  = "SC1"
+7A  = "ST1"
+7B  = "SK1"
+7C  = "LI1"
+8A  = "MA3"
+8B  = "CH1"
+8C  = "BL1"
+9A  = "HN2"
+9B  = "MA2"
+9C  = "SC2"
+10A = "EN2"
+10B = "ST2"
+10C = "EN3"
+
+[CORE_SUBJECTS_PER_CLASS]
+6A = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+6B = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+6C = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+7A = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+7B = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+7C = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+8A = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+8B = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+8C = ["English", "Maths", "Science", "Hindi", "Sanskrit", "SST"]
+9A = ["English", "Maths", "Science", "HIN/SKT", "SST"]
+9B = ["English", "Maths", "Science", "HIN/SKT", "SST"]
+9C = ["English", "Maths", "Science", "HIN/SKT", "SST"]
+10A = ["English", "Maths", "Science", "HIN/SKT", "SST"]
+10B = ["English", "Maths", "Science", "HIN/SKT", "SST"]
+10C = ["English", "Maths", "Science", "HIN/SKT", "SST"]

@@ -1,0 +1,216 @@
+##This is a special CSV meant for inputting problem statement for translating the school timetabling problems. A new standard is being tested.
+
+## ---- Maths ----
+Maths,6A,MA4,6A, 6
+Maths,6B,MA2,6B, 6
+Maths,6C,MA2,6C, 6
+Maths,7A,MA1,7A, 6
+##Manideep here, so KVNAD has alloted Maths of 7B (6) to MA2(3) and MA4(3)
+Maths,7B,MA2,7B, 3
+Maths,7B,MA4,7B, 3
+Maths,7C,MA3,7C, 3
+Maths,7C,MA1,7C, 3
+Maths,8A,MA3,8A, 6
+Maths,8B,MA3,8B, 6
+Maths,8C,MA4,8C, 6
+Maths,9A,MA3,9A, 7
+Maths,9B,MA2,9B, 7
+Maths,9C,MA4,9C, 7
+Maths,10A,MA3,10A, 7
+Maths,10B,MA4,10B, 7
+Maths,10C,MA2,10C, 7
+## ---- Science ----
+Science,6A,SC2,6A, 6
+Science,6B,SC2,6B, 6
+Science,6C,SC1,6C, 6
+Science,7A,SC1,7A, 3
+Science,7A,SC2,7A, 3
+Science,7B,CH1,7B, 6
+Science,7C,SC1,7C, 6
+Science,8A,BL1,8A, 6
+Science,8B,CH1,8B, 6
+Science,8C,BL1,8C, 6
+Science,9A,SC1,9A, 5
+Science,9A,PH1,9A, 2
+Science,9B,SC1,9B, 5
+Science,9B,PH1,9B, 2
+Science,9C,SC2,9C, 5
+Science,9C,PH1,9C, 2
+Science,10A,SC2,10A, 5
+Science,10A,PH1,10A, 2
+Science,10B,SC2,10B, 5
+Science,10B,PH1,10B, 2
+Science,10C,SC1,10C, 5
+Science,10C,PH1,10C, 2
+## ---- SST ----
+SST,6A,ST2,6A, 6
+SST,6B,ST3,6B, 6
+SST,6C,ST3,6C, 6
+SST,7A,ST1,7A, 6
+SST,7B,ST3,7B, 6
+SST,7C,ST3,7C, 6
+SST,8A,ST1,8A, 6
+SST,8B,ST3,8B, 6
+SST,8C,ST2,8C, 6
+SST,9A,ST1,9A, 7
+SST,9B,ST2,9B, 7
+SST,9C,ST2,9C, 7
+SST,10A,ST1,10A, 7
+SST,10B,ST2,10B, 7
+SST,10C,ST1,10C, 7
+## ---- English ----
+English,6A,EN2,6A, 5
+English,6B,EN3,6B, 5
+English,6C,EN3,6C, 5
+English,7A,EN2,7A, 5
+English,7B,EN2,7B, 5
+English,7C,EN2,7C, 5
+English,8A,EN3,8A, 5
+English,8B,EN1,8B, 5
+English,8C,EN3,8C, 5
+English,9A,EN1,9A, 7
+English,9B,EN1,9B, 7
+English,9C,EN2,9C, 7
+English,10A,EN2,10A, 7
+English,10B,EN3,10B, 7
+English,10C,EN3,10C, 7
+## ---- Hindi ----
+Hindi,6A,SK2,6A, 5
+Hindi,6B,HN2,6B, 5
+Hindi,6C,SK2,6C, 5
+Hindi,7A,SK2,7A, 5
+Hindi,7B,SK2,7B, 5
+Hindi,7C,HN1,7C, 5
+Hindi,8A,HN2,8A, 5
+Hindi,8B,SK2,8B, 5
+Hindi,8C,HN2,8C, 5
+## ---- Sanskrit ----
+Sanskrit,6A,SK2,6A, 3
+Sanskrit,6B,SK2,6B, 3
+Sanskrit,6C,SK2,6C, 3
+Sanskrit,7A,SK1,7A, 3
+Sanskrit,7B,SK1,7B, 3
+Sanskrit,7C,SK1,7C, 3
+Sanskrit,8A,SK1,8A, 3
+Sanskrit,8B,SK1,8B, 3
+Sanskrit,8C,SK1,8C, 3
+##-------HIN/SKT (Currently the scheme is unknown ngl) ----
+##HIN/SKT,9A,SK1,8C, 3
+HIN/SKT,"[9A,9B,9C]","[SK1,HN2,HN1]",9_HS,7
+HIN/SKT,"[10A,10B,10C]","[SK1,HN2,HN1]",10_HS,7
+## ---- CS ----
+##CS,6A,Comp_Lab_Jr, 2
+##CS,6B,Comp_Lab_Jr, 2
+##CS,6C,Comp_Lab_Jr, 2
+CS,7A,CS2,Comp_Lab_Jr, 2
+CS,7B,CS2,Comp_Lab_Jr, 2
+CS,7C,CS2,Comp_Lab_Jr, 2
+CS,8A,CS2,Comp_Lab_Jr, 2
+CS,8B,CS2,Comp_Lab_Jr, 2
+CS,8C,CS2,Comp_Lab_Jr, 2
+CS,9A,CS2,Comp_Lab_Jr, 3
+CS,9B,CS2,Comp_Lab_Jr, 3
+CS,9C,CS2,Comp_Lab_Jr, 3
+CS,10A,CS2,Comp_Lab_Jr, 4
+CS,10B,CS1,Comp_Lab_Sr, 4
+CS,10C,CS2,Comp_Lab_Jr, 4
+## ---- Art ----
+Art,6A,AR1,6A, 2
+Art,6B,AR1,6B, 2
+Art,6C,AR1,6C, 2
+Art,7A,AR1,7A, 2
+Art,7B,AR1,7B, 2
+Art,7C,AR1,7C, 2
+Art,8A,AR1,8A, 2
+Art,8B,AR1,8B, 2
+Art,8C,AR1,8C, 1
+Art,9A,AR1,9A, 1
+Art,9B,AR1,9B, 1
+Art,9C,AR1,9C, 1
+Art,10A,AR1,10A, 1
+Art,10B,AR1,10B, 1
+Art,10C,AR1,10C, 1
+## ---- Games ----
+##Games,6A,Playground, 3
+##Games,6B,Playground, 3
+##Games,6C,Playground, 3
+##Games,7A,Playground, 3
+##Games,7B,Playground, 3
+##Games,7C,Playground, 3
+##Games,8A,Playground, 3
+##Games,8B,Playground, 3
+##Games,8C,Playground, 3
+##Games,9A,Playground, 3
+##Games,9B,Playground, 3
+##Games,9C,Playground, 3
+##Games,10A,Playground, 3
+##Games,10B,Playground, 3
+##Games,10C,Playground, 3
+## ---- Library ----
+Library,6A,LI1,Library, 2
+Library,6B,LI1,Library, 2
+Library,6C,LI1,Library, 2
+Library,7A,LI1,Library, 2
+Library,7B,LI1,Library, 2
+Library,7C,LI1,Library, 2
+Library,8A,LI1,Library, 2
+Library,8B,LI1,Library, 2
+Library,8C,LI1,Library, 2
+Library,9A,LI1,Library, 1
+Library,9B,LI1,Library, 1
+Library,9C,LI1,Library, 1
+Library,10A,LI1,Library, 1
+Library,10B,LI1,Library, 1
+Library,10C,LI1,Library, 1
+## ------ Yoga --------
+Yoga,6A,YG1,6A, 2
+Yoga,6B,YG1,6B, 2
+Yoga,6C,YG1,6C, 2
+Yoga,7A,YG1,7A, 2
+Yoga,7B,YG1,7B, 2
+Yoga,7C,YG1,7C, 2
+Yoga,8A,YG1,8A, 2
+Yoga,8B,YG1,8B, 2
+Yoga,8C,YG1,8C, 2
+Yoga,9A,YG1,9A, 2
+Yoga,9B,YG1,9B, 2
+Yoga,9C,YG1,9C, 2
+Yoga,10A,YG1,10A, 2
+Yoga,10B,YG1,10B, 2
+Yoga,10C,YG1,10C, 2
+## ---- WE ----
+WE,6A,WE1,WE_Room, 3
+WE,6B,WE1,WE_Room, 3
+WE,6C,WE1,WE_Room, 3
+WE,7A,WE1,WE_Room, 3
+WE,7B,WE1,WE_Room, 3
+WE,7C,WE1,WE_Room, 3
+WE,8A,WE1,WE_Room, 3
+WE,8B,WE1,WE_Room, 3
+WE,8C,WE1,WE_Room, 3
+WE,9A,WE1,WE_Room, 2
+WE,9B,WE1,WE_Room, 2
+WE,9C,WE1,WE_Room, 2
+WE,10A,WE1,WE_Room, 1
+WE,10B,WE1,WE_Room, 1
+WE,10C,WE1,WE_Room, 1
+## ------ German ------
+German,6A,GE1,6A, 2
+German,6B,GE1,6B, 2
+German,6C,GE1,6C, 2
+German,7A,GE1,7A, 2
+German,7B,GE1,7B, 2
+German,7C,GE1,7C, 2
+German,8A,GE1,8A, 2
+German,8B,GE1,8B, 2
+German,8C,GE1,8C, 2
+## ------ Telugu ------
+Telugu,6A,TE1,6A, 1
+Telugu,6B,TE1,6B, 1
+Telugu,6C,TE1,6C, 1
+Telugu,7A,TE1,7A, 1
+Telugu,7B,TE1,7B, 1
+Telugu,7C,TE1,7C, 1
+Telugu,8A,TE1,8A, 1
+Telugu,8B,TE1,8B, 1
+Telugu,8C,TE1,8C, 1

@@ -2,26 +2,27 @@
 The problem statement has not yet been generalised for all schools through a survey. It was built for KVNAD with consideration of constraints which are applicable to a vast majority of schools. Except the structure of the school, rest may be treated as general.
 
 # Defintions and Concepts
-1. We define a subejct as a combination of a subject-type, class being taught, teacher(s), and room.
-2. A subject-type is the field it teaches. In our school for example, we have, English, Science, SST (Social Studies), Maths (Mathematics), Hindi, Sanskrit. And other "subjects" like Library, Games, Art, WE (Work Experience), Telugu, and German.
-3. In papers, the concept subject is expanded by defining what they call an "event". But in our case, we have a strong subject class.
+1. A class is defined as combination of standard and section. 6A is a class of 6th standard/grade and A section of that standard/grade. 
+2. We define a subejct as a combination of a subject-type, class being taught, teacher(s), and room.
+3. A subject-type is the field it teaches. In our school for example, we have, English, Science, SST (Social Studies), Maths (Mathematics), Hindi, Sanskrit. And other "subjects" like Library, Games, Art, WE (Work Experience), Telugu, and German.
+4. In papers, the concept subject is expanded by defining what they call an "event". But in our case, we have a strong subject class.
 
-    3.1. A subject is Subject(subject, classes, teachers, room_id, periods_per_week)
+    4.1. A subject is Subject(subject, classes, teachers, room_id, periods_per_week)
 
-    3.2. A subject called shared subject exists which is explained with HIN/SKT as the prime example
+    4.2. A subject called shared subject exists which is explained with HIN/SKT as the prime example
 
         All sections 9A,9B,9C have the subject HIN/SKT which is taught by two teachers. One for HIN and ONE for SKT. Representation: 
 
         HIN/SKT,"[9A,9B,9C]","[SK1,HN2,HN1]",9_HS,7
         
         All sections have this subject together. Let's say Monday, 2nd period. At this period, all sections will have this subject, the students will all pool together and split themselves into students of HIN and studetns of SKT. This never clashes due to room which is handled by creating a virtual room in the subject representation called "9_HS" where both these courses take place and no other subject ever occurs here so it will never clash. Teachers for HIN/SKT both must be simultaneously occupied while teaching this subject.
-    3.3. Multiple subjects are allowed to exist for the same set of (classes, subject type, room_id). 
+    4.3. Multiple subjects are allowed to exist for the same set of (classes, subject type, room_id). 
     
     This is done when let's say out of 6 periods of maths, 3 are taken by MA1, and 3 are taken by MA2. This representation is not difficult. We create 2 subjects as follows:
 
         Maths,7C,MA3,7C, 3
         Maths,7C,MA1,7C, 3
-    3.4. Special subjects called core subjects may have their own set of constraints. 
+    4.4. Special subjects called core subjects may have their own set of constraints. 
     
     Different classes can have different set of core subjects. 
     
