@@ -13,13 +13,11 @@ The following files are used in the context of our solver to set the problem spa
 ## Problem CSV
 General instructions
 1. The python file reading the csv is set to **ignore any empty line or lines starting with `##`**.
-2. First line is ignored and hence header row is compulsory.
-3. The first field is name.
-4. If the name is supposed to have comma, keep the name in double quotes (`""`), this is automatically done when you download as csv from Google Sheets or export an xlsx as csv in Excel.
+2. Any field with commas in it needs to be enclosed in double-quotes (`""`), this is automatically done when you download as csv from Google Sheets or export an xlsx as csv in Excel.
 
 Specifics
 
-5. It is suggested to keep the first line in the CSV as follows so that it can be humanly differentiated to be a special file.
+3. It is suggested to keep the first line in the CSV as follows so that it can be humanly differentiated to be a special file.
 
     `##This is a special CSV meant for inputting problem statement for translating the school timetabling problems. A new standard is being tested`
 6. The dialect used for the special CSV files is
