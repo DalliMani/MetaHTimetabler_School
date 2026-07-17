@@ -52,7 +52,9 @@ The problem statement has not yet been generalised for all schools through a sur
 4. Students do not like it when more than MAX_SUBJ_PERIODS_PER_DAY (=2) periods of a certain subject-type occur in a day. E.g. students hate doing 3 periods of English on any day. SOFT PENALTY.
 5. Teachers do not like and avoid if possible a timetable where they have to teach more than MAX_CONSECUTIVE_PERIODS (=3) periods consecutively (on any day). SOFT PENALTY.
 6. The school wants the students to have their class teachers (also known as homeroom teachers) teach the first class. SOFT PENALTY.
+
     6.1 In our implementations, a dictionary listing the class-teacher of each class (and section) {6A:teacher, ...} is given in the code.
 7. A school has core subjects and extracurriculars (non-core). The core subjects are to fall in the same period everyday or as close as possible every day of the week. SOFT PENALTY.
+
     7.1 In our implementations as said earlier, it is represented as a dictionary of class as key and list of subject types as the core subjects. This basically: {"6A":[list of core subejct types], ...}
 8. In a particular school, the maths teachers follow a philosphy that maths should be taught in the morning half that is in the first NUM_PERIODS/2 (first four in our specific case) of the day. CUSTOM PENALTY

@@ -39,6 +39,9 @@ class Subject:
         return f"{self.subject_type}[{self.classes}]by{self.teachers}@{self.room_id}"
 
 @dataclass
+# TODO : Have to include custom constraints addition with helpers. Like as a timetabler, I want to add easily constraints for making certain subjects be in certain intervals of periods etc.
+# I think the easiest UX would be something like a regex or sql, to match subjects matching certain conditions and penalty condition like what would give penalty or lack of what will give penalty.
+
 class ProblemContext:
     """
     A container for all pre-computed data and lookup tables required for 
@@ -62,9 +65,9 @@ class ProblemContext:
     max_subj_periods_per_day: int
     
     # Lookup maps for optimization performance
-    unique_subject_types: List[str]
-    unique_teachers: List[str]
-    unique_rooms: List[str]
+    set_subject_types: List[str]
+    set_teachers: List[str]
+    set_rooms: List[str]
     
     t_map: Dict[str, int]
     s_type_map: Dict[str, int]
