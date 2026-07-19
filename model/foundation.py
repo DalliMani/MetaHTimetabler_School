@@ -1,6 +1,6 @@
 import string
 from dataclasses import dataclass, field
-from typing import List, Set, Union, Tuple
+from typing import List, Set, Union, Tuple, Dict
 
 # Let all the timetables be represented as:
 #   The timetable is a list of lists. 

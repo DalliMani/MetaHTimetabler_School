@@ -3,7 +3,7 @@ import time
 from collections import deque
 from typing import List, Tuple, Optional
 
-from core.models import Subject, ProblemContext
+from model.foundation import Subject, ProblemContext
 from engine.evaluator import weighted_cost, eval_timetable
 from engine.operators import (
     create_individual, clone_individual, hybrid_repair

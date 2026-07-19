@@ -2,6 +2,7 @@ import csv
 import string
 import tomllib
 from model.foundation import Subject, ProblemContext
+from typing import List, Dict, Any
 
 WHITESPACE_DICT = {ord(c): None for c in string.whitespace}
 
@@ -26,7 +27,7 @@ def read_problem_csv(problem_csv_path: str) -> List[Subject]:
 
     with open(problem_csv_path, "r", newline="") as problem_csv:
         problem_reader = csv.reader(problem_csv, dialect=dialect)
-        for row in prolem_reader:
+        for row in problem_reader:
             if not row or "##" in row[0]:
                 continue
             
@@ -53,7 +54,7 @@ def read_problem_csv(problem_csv_path: str) -> List[Subject]:
             periods_str = remove_all_whitespaces(row[4])
             if not periods_str.isdigit():
                 raise TypeError(f"Periods per week must be an integer for {subject_type}, got {periods_str}")
-            periods_per_week = int(perioda_str)
+            periods_per_week = int(periods_str)
 
             subjects.append(Subject(
                 subject_type=subject_type,
@@ -65,13 +66,13 @@ def read_problem_csv(problem_csv_path: str) -> List[Subject]:
     
     return subjects
 
-def read_config_toml(config_toml_path: str) -> Dict[str]:
+def read_config_toml(config_toml_path: str) -> Dict[str, Any]:
     """Reads the school timetabling config from a Config TOML file. Returns a dictionary with necessary keys."""
     with open(config_toml_path, "rb") as tomlf:
-        data = tomllib.load(f)
+        data = tomllib.load(tomlf)
     return data
 
-def build_problem_context(sub_list: List[Subject], config: Dict[str]):
+def build_problem_context(sub_list: List[Subject], config: Dict[str, Any]) -> ProblemContext:
     """Takes the sub_list created by csv, and config by toml and makes a ProblemContext object"""
     class_list = []
     for sub in sub_list:
@@ -82,7 +83,7 @@ def build_problem_context(sub_list: List[Subject], config: Dict[str]):
     class_id_map = {n:i for i,n in enumerate(class_list)}
 
     class_teachers = config["CLASS_TEACHERS"]
-    core_subjects = core_subjects["CORE_SUBJECTS_PER_CLASS"]
+    core_subjects = config["CORE_SUBJECTS_PER_CLASS"]
 
     days_per_week = config["DAYS"]
     periods_per_day = config["PERIODS"]
@@ -111,7 +112,7 @@ def build_problem_context(sub_list: List[Subject], config: Dict[str]):
         class_id_map=class_id_map,
         class_teachers=class_teachers,
         core_subjects=core_subjects,
-        curriculum=curriculum_list,
+        curriculum=curriculum,
         days_per_week=days_per_week,
         periods_per_day=periods_per_day,
         slots=slots,
@@ -124,6 +125,6 @@ def build_problem_context(sub_list: List[Subject], config: Dict[str]):
         s_type_map=s_type_map,
         r_map=r_map,
         num_teachers=len(set_teachers),
-        num_s_types=len(set_s_types),
+        num_s_types=len(set_subject_types),
         num_rooms=len(set_rooms),
     )

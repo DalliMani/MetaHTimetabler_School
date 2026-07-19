@@ -1,5 +1,6 @@
 import pickle
 import os
+from typing import Tuple, Optional
 
 def save_checkpoint(solution: list, cost: float, filename: str):
     """Saves the best solution found so far to a file."""
