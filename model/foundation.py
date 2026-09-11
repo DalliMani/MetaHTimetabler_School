@@ -2,6 +2,7 @@ import string
 from dataclasses import dataclass, field
 from typing import List, Set, Union, Tuple, Dict
 
+
 # Let all the timetables be represented as:
 #   The timetable is a list of lists. 
 #   Each sublist is the timetable of each class. 
@@ -34,9 +35,10 @@ class Subject:
                 object.__setattr__(self, 'teachers', tuple(self.teachers))
             else:
                 object.__setattr__(self, 'teachers', (self.teachers,))
-            
+
     def __repr__(self) -> str:
-        return f"{self.subject_type}[{self.classes}]by{self.teachers}@{self.room_id}"
+        return f"{self.subject_type}_{self.classes}"
+
 
 @dataclass
 # TODO : Have to include custom constraints addition with helpers. Like as a timetabler, I want to add easily constraints for making certain subjects be in certain intervals of periods etc.
@@ -76,3 +78,17 @@ class ProblemContext:
     num_teachers: int
     num_s_types: int
     num_rooms: int
+
+@dataclass
+class Individual:
+    """
+    Represents one candidate timetable along with its maintained bookkeeping.
+    """
+    timetable: List[List[Subject | None]]
+    locked_schedule: List[List[bool]]
+
+    teacher_schedule: List[List[Set[Subject]]]
+    room_schedule: List[List[Set[Subject]]]
+    class_period_load: Dict[Subject, Tuple[List[int], List[int]]]
+
+    evaluation: Tuple[float, ...] | None = None

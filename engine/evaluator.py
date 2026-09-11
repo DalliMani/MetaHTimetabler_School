@@ -1,6 +1,7 @@
 import numpy as np
 from typing import Tuple, Dict, Set, List
-from model.foundation import Subject, ProblemContext
+from model.foundation import Subject, ProblemContext, Individual
+from collections import Counter
 
 # Penalty weights (corresponds to the original script)
 # (teacher_clash_penalty, room_clash_penalty, 
@@ -16,109 +17,111 @@ def weighted_cost(penalties: Tuple[float, ...]) -> float:
 # TODO: To make a partial evaluator since much of the run of the code happens in evaluation, I should be able to create a partial evaluation function which takes an individual and a move as input and returns the new evaluation
 # The best part is, for cases where evaluation is too complex to maintain, we can switch back to the normal full evaluation. For a swap, for example, we shouldn't have to re-evaluate the whole individual.
 
-def eval_timetable(individual: List[List[Subject | None]], context: ProblemContext) -> Tuple[float, ...]:
+def eval_timetable(individual: Individual, context: ProblemContext) -> Tuple[float, ...]:
     """
-    Evaluates a candidate timetable based on various constraints and penalties.
+    Evaluates an already-initialized Individual using its maintained
+    bookkeeping rather than rebuilding it.
     """
-    num_classes = len(context.class_list)
-    context.days_per_week
+    timetable = individual.timetable
+    teacher_schedule = individual.teacher_schedule
+    room_schedule = individual.room_schedule
+    class_period_load = individual.class_period_load
 
-    teacher_schedule  = np.full((context.num_teachers, context.slots), -1, dtype=object)
-    room_schedule     = np.full((context.num_rooms,    context.slots), -1, dtype=object)
-    class_period_load = np.zeros(
-        (num_classes, context.num_s_types, context.days_per_week, context.periods_per_day), dtype=np.int32)
-
+    # Hard: teacher clashes
     teacher_clash_penalty = 0.0
-    room_clash_penalty    = 0.0
-    custom_penalty        = 0.0
+    for teacher_schedule_row in teacher_schedule:
+        for occupants in teacher_schedule_row:
+            if len(occupants) > 1:
+                teacher_clash_penalty += len(occupants) - 1
 
-    # ---- First pass: fill schedules and class_period_load ----
-    for c_idx, class_schedule in enumerate(individual):
-        for slot_idx, subject in enumerate(class_schedule):
-            if subject is None:
-                continue
+    # Hard: room clashes
+    room_clash_penalty = 0.0
+    for room_schedule_row in room_schedule:
+        for occupants in room_schedule_row:
+            if len(occupants) > 1:
+                room_clash_penalty += len(occupants) - 1
 
-            s_type_idx = context.s_type_map[subject.subject_type]
-            day        = slot_idx // context.periods_per_day
-            period     = slot_idx  % context.periods_per_day
-            class_period_load[c_idx, s_type_idx, day, period] += 1
-
-            for teacher in subject.teachers:
-                ti = context.t_map[teacher]
-                existing = teacher_schedule[ti, slot_idx]
-                if existing == -1:
-                    teacher_schedule[ti, slot_idx] = id(subject)
-                elif existing != id(subject):
-                    teacher_clash_penalty += 1
-
-            ri = context.r_map[subject.room_id]
-            existing = room_schedule[ri, slot_idx]
-            if existing == -1:
-                room_schedule[ri, slot_idx] = id(subject)
-            elif existing != id(subject):
-                room_clash_penalty += 1
-
-    # ---- Soft: class teacher (homeroom) first period each day ----
+    # Soft: class teacher (homeroom) first period each day
     class_teacher_penalty = 0.0
     for c_idx, c_name in enumerate(context.class_list):
         ct = context.class_teachers.get(c_name)
         if ct is None:
             continue
         for day in range(context.days_per_week):
-            subject = individual[c_idx][day * context.periods_per_day]
+            subject = timetable[c_idx][day * context.periods_per_day]
             if subject is None or ct not in subject.teachers:
                 class_teacher_penalty += 1
 
-    # ---- Soft: daily load (max 2 periods per day per class) ----
-    daily_load           = class_period_load.sum(axis=3)
-    excess               = np.maximum(daily_load - context.max_subj_periods_per_day, 0)
-    student_load_penalty = float(excess.sum())
+    # Soft: daily load (max 2 periods per day per class)
+    student_load_penalty = 0.0
+    for subject, (days, _) in class_period_load.items():
+        day_counts = Counter(days)
+        for count in day_counts.values():
+            if count > context.max_subj_periods_per_day:
+                student_load_penalty += count - context.max_subj_periods_per_day
 
-    # ---- Soft: teacher consecutive periods ----
-    teacher_active = (teacher_schedule != -1).astype(np.int32)
-    teacher_daily  = teacher_active.reshape(context.num_teachers, context.days_per_week, context.periods_per_day)
+    # Soft: teacher consecutive periods
     consecutiveness_penalty = 0.0
-    for t_idx in range(context.num_teachers):
-        for d in range(context.days_per_week):
-            row     = teacher_daily[t_idx, d]
-            changes = np.where(np.diff(np.concatenate([[0], row, [0]])))[0]
-            run_lens = changes[1::2] - changes[::2]
-            excess_c = run_lens[run_lens > context.max_consecutive_periods] - context.max_consecutive_periods
-            consecutiveness_penalty += float(excess_c.sum())
+    for teacher_schedule_row in teacher_schedule:
+        teacher_active = [bool(occupants) for occupants in teacher_schedule_row]
 
-    # ---- Soft: Core subjects – same period every day (mode deviation) ----
+        for day in range(context.days_per_week):
+            start = day * context.periods_per_day
+            row = teacher_active[start:start + context.periods_per_day]
+
+            run_length = 0
+            for active in row:
+                if active:
+                    run_length += 1
+                else:
+                    if run_length > context.max_consecutive_periods:
+                        consecutiveness_penalty += (run_length - context.max_consecutive_periods)
+                    run_length = 0
+
+            if run_length > context.max_consecutive_periods:
+                consecutiveness_penalty += (run_length - context.max_consecutive_periods)
+
+    # Soft: Core subjects – same period every day (mode deviation)
     period_deviation_penalty = 0.0
-    from collections import Counter
     for c_idx, c_name in enumerate(context.class_list):
         core_set = context.core_subjects.get(c_name)
         if core_set is None:
             continue
+
         for s_type_name in core_set:
             if s_type_name not in context.s_type_map:
-                continue   # subject not present for this class
-            s_type_idx = context.s_type_map[s_type_name]
-            
+                continue
+
             periods_list = []
-            for day in range(context.days_per_week):
-                for period in range(context.periods_per_day):
-                    count = class_period_load[c_idx, s_type_idx, day, period]
-                    periods_list.extend([period] * count)
-            
+            for slot_idx, subject in enumerate(timetable[c_idx]):
+                if subject is not None and subject.subject_type == s_type_name:
+                    periods_list.append(slot_idx % context.periods_per_day)
+
             if not periods_list:
                 continue
-            
+
             counter = Counter(periods_list)
             mode_period = counter.most_common(1)[0][0]
-            misplaced = sum(1 for p in periods_list if p != mode_period)
-            period_deviation_penalty += float(misplaced)
+            period_deviation_penalty += sum(
+                1 for p in periods_list if p != mode_period
+            )
 
-    # ---- Custom penalty: Maths in last 4 periods ----
+    # Custom penalty: Maths in last 4 periods
+    custom_penalty = 0.0
     maths_idx = context.s_type_map.get('Maths', None)
     if maths_idx is not None:
-        # maths_counts shape: (num_classes, num_s_types, period)
-        maths_counts = class_period_load.sum(axis=2)   
-        maths_penalty = maths_counts[:, maths_idx, 4:8].sum()
-        custom_penalty += float(maths_penalty * 100)
+        maths_penalty = 0
+        for subject, (_, periods) in class_period_load.items():
+            if subject.subject_type == 'Maths':
+                maths_penalty += sum(1 for p in periods if 4 <= p < 8)
+        custom_penalty += maths_penalty * 100
 
-    return (float(teacher_clash_penalty), float(room_clash_penalty), float(class_teacher_penalty),
-            student_load_penalty, consecutiveness_penalty, period_deviation_penalty, custom_penalty)
+    return (
+        float(teacher_clash_penalty),
+        float(room_clash_penalty),
+        float(class_teacher_penalty),
+        float(student_load_penalty),
+        float(consecutiveness_penalty),
+        float(period_deviation_penalty),
+        float(custom_penalty)
+    )

@@ -33,7 +33,7 @@ def tabu_search(
     if best_solution is None:
         print("[Start] Building random initial solution …")
         current = create_individual(context)
-        hybrid_repair(current, context)
+        #hybrid_repair(current, context)
     else:
         current = clone_individual(best_solution)
 
@@ -119,7 +119,7 @@ def tabu_search(
                 if stagnation >= stagnation_limit:
                     status   = "REPAIR"
                     repaired = clone_individual(current)
-                    hybrid_repair(repaired, context)
+                    #hybrid_repair(repaired, context)
                     rep_pen  = eval_timetable(repaired, context)
                     rep_cost = weighted_cost(rep_pen)
                     if rep_cost < current_cost:
